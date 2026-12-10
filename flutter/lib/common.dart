@@ -3930,30 +3930,29 @@ class ComboBox extends StatelessWidget {
     }
     var ref = values[index].obs;
     current = keys[index];
+    // A Mac pop-up button: a filled rounded control with a chevron.
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(
-          color: enabled
-              ? MyTheme.color(context).border2 ?? MyTheme.border
-              : MyTheme.border,
-        ),
-        borderRadius:
-            BorderRadius.circular(8), //border raiuds of dropdown button
+        color: Sys.fill,
+        borderRadius: BorderRadius.circular(Sys.controlRadius),
       ),
-      height: 42, // should be the height of a TextField
+      height: isMobile ? 44 : 30,
       child: Obx(() => DropdownButton<String>(
             isExpanded: true,
             value: ref.value,
-            elevation: 16,
+            elevation: 8,
+            borderRadius: BorderRadius.circular(10),
+            dropdownColor: Sys.dark ? const Color(0xFF2C2C2E) : Colors.white,
             underline: Container(),
             style: TextStyle(
                 color: enabled
                     ? Theme.of(context).textTheme.titleMedium?.color
                     : disabledTextColor(context, enabled)),
-            icon: const Icon(
-              Icons.expand_more_sharp,
-              size: 20,
-            ).marginOnly(right: 15),
+            icon: Icon(
+              Icons.unfold_more_rounded,
+              size: 16,
+              color: Sys.label2,
+            ).marginOnly(right: 8),
             onChanged: enabled
                 ? (String? newValue) {
                     if (newValue != null && newValue != ref.value) {
@@ -3968,9 +3967,9 @@ class ComboBox extends StatelessWidget {
                 value: value,
                 child: Text(
                   value,
-                  style: const TextStyle(fontSize: 15),
+                  style: TextStyle(fontSize: isMobile ? 17 : 13),
                   overflow: TextOverflow.ellipsis,
-                ).marginOnly(left: 15),
+                ).marginOnly(left: 10),
               );
             }).toList(),
           )),

@@ -2834,10 +2834,15 @@ Widget _OptionCheckBox(
     child: Obx(
       () => Row(
         children: [
-          Checkbox(
-                  value: ref.value,
-                  onChanged: enabled && !isOptFixed ? onChanged : null)
-              .marginOnly(right: 5),
+          // Mac-sized checkbox.
+          Transform.scale(
+            scale: 0.82,
+            child: Checkbox(
+                value: ref.value,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                visualDensity: VisualDensity.compact,
+                onChanged: enabled && !isOptFixed ? onChanged : null),
+          ).marginOnly(right: 4),
           Offstage(
             offstage: !ref.value || checkedIcon == null,
             child: checkedIcon?.marginOnly(right: 5),
