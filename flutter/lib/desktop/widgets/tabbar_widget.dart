@@ -1469,29 +1469,31 @@ class TabbarTheme extends ThemeExtension<TabbarTheme> {
       required this.closeHoverColor,
       required this.selectedTabBackgroundColor});
 
+  // Tabs follow the Mac's window tabs: the chosen one is a raised plate,
+  // the rest are quiet labels on the window's background.
   static const light = TabbarTheme(
-      selectedTabIconColor: MyTheme.accent,
-      unSelectedTabIconColor: Color.fromARGB(255, 162, 203, 241),
-      selectedTextColor: Colors.black,
-      unSelectedTextColor: Color.fromARGB(255, 112, 112, 112),
-      selectedIconColor: Color.fromARGB(255, 26, 26, 26),
-      unSelectedIconColor: Color.fromARGB(255, 96, 96, 96),
-      dividerColor: Color.fromARGB(255, 238, 238, 238),
-      hoverColor: Colors.white54,
-      closeHoverColor: Colors.white,
-      selectedTabBackgroundColor: Colors.white54);
+      selectedTabIconColor: Colors.black,
+      unSelectedTabIconColor: Color(0x73000000),
+      selectedTextColor: Color(0xF0000000),
+      unSelectedTextColor: Color(0x8C000000),
+      selectedIconColor: Color(0xF0000000),
+      unSelectedIconColor: Color(0x8C000000),
+      dividerColor: Color(0x1F000000),
+      hoverColor: Color(0x0F000000),
+      closeHoverColor: Color(0x1A000000),
+      selectedTabBackgroundColor: Colors.white);
 
   static const dark = TabbarTheme(
-      selectedTabIconColor: MyTheme.accent,
-      unSelectedTabIconColor: Color.fromARGB(255, 30, 65, 98),
-      selectedTextColor: Colors.white,
-      unSelectedTextColor: Color.fromARGB(255, 192, 192, 192),
-      selectedIconColor: Color.fromARGB(255, 192, 192, 192),
-      unSelectedIconColor: Color.fromARGB(255, 255, 255, 255),
-      dividerColor: Color.fromARGB(255, 64, 64, 64),
-      hoverColor: Colors.black26,
-      closeHoverColor: Colors.black,
-      selectedTabBackgroundColor: Colors.black26);
+      selectedTabIconColor: Colors.white,
+      unSelectedTabIconColor: Color(0x73FFFFFF),
+      selectedTextColor: Color(0xF2FFFFFF),
+      unSelectedTextColor: Color(0x99FFFFFF),
+      selectedIconColor: Color(0xF2FFFFFF),
+      unSelectedIconColor: Color(0x99FFFFFF),
+      dividerColor: Color(0x1FFFFFFF),
+      hoverColor: Color(0x14FFFFFF),
+      closeHoverColor: Color(0x24FFFFFF),
+      selectedTabBackgroundColor: Color(0x1FFFFFFF));
 
   @override
   ThemeExtension<TabbarTheme> copyWith({
