@@ -180,11 +180,19 @@ class _PeerTabPageState extends State<PeerTabPage>
                                         k: kOptionPeerTabIndex,
                                         v: t.toString());
                                   },
+                            // Segments fill the track's height (30 - 2*2), so
+                            // the chosen capsule is concentric with the track.
+                            // Icons sit centered in the round end:
+                            // (26 - 16) / 2 = 5 from the edge; the label gets
+                            // back the room the curve takes on the far side.
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 220),
                               curve: Curves.easeOutCubic,
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: selected ? 11 : 7),
+                              height: 26,
+                              constraints: const BoxConstraints(minWidth: 26),
+                              alignment: Alignment.center,
+                              padding: EdgeInsets.only(
+                                  left: 5, right: selected ? 11 : 5),
                               decoration: BoxDecoration(
                                 color: selected
                                     ? (dark
@@ -210,7 +218,7 @@ class _PeerTabPageState extends State<PeerTabPage>
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(model.tabIcon(t, selected: selected),
+                                    Icon(model.tabIcon(t),
                                         size: 16,
                                         color: selected
                                             ? Sys.label
@@ -218,7 +226,7 @@ class _PeerTabPageState extends State<PeerTabPage>
                                     if (selected)
                                       Padding(
                                         padding:
-                                            const EdgeInsets.only(left: 6),
+                                            const EdgeInsets.only(left: 5),
                                         child: Text(model.tabTooltip(t),
                                             style: TextStyle(
                                                 fontSize: 12,
