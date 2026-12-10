@@ -514,7 +514,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
                         : Icons.expand_less,
                     color: Colors.white,
                   ),
-                  backgroundColor: MyTheme.accent,
+                  backgroundColor: const Color(0xFF3A3A3C),
                   onPressed: () {
                     setState(() {
                       if (keyboardIsVisible) {
@@ -605,9 +605,10 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
 
   Widget getBottomAppBar() {
     final ffiModel = Provider.of<FfiModel>(context);
+    // The session bar floats over the remote screen: graphite, white symbols.
     return BottomAppBar(
-      elevation: 10,
-      color: MyTheme.accent,
+      elevation: 0,
+      color: const Color(0xF21C1C1E),
       child: Row(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -616,7 +617,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
               children: <Widget>[
                     IconButton(
                       color: Colors.white,
-                      icon: Icon(Icons.clear),
+                      icon: Icon(Icons.close_rounded),
                       onPressed: () {
                         clientClose(sessionId, gFFI);
                       },
@@ -639,7 +640,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
                           ? [
                               IconButton(
                                   color: Colors.white,
-                                  icon: Icon(Icons.keyboard),
+                                  icon: Icon(Icons.keyboard_rounded),
                                   onPressed: openKeyboard),
                               IconButton(
                                 color: Colors.white,
@@ -651,7 +652,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
                           : [
                               IconButton(
                                   color: Colors.white,
-                                  icon: Icon(Icons.keyboard),
+                                  icon: Icon(Icons.keyboard_rounded),
                                   onPressed: openKeyboard),
                               if (bind.mainGetBuildinOption(
                                       key: kOptionHideToolbarKeyboardSettings) !=
@@ -1035,7 +1036,7 @@ class _KeyHelpToolsState extends State<KeyHelpTools> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(5.0),
           ),
-          backgroundColor: active == true ? MyTheme.accent80 : null,
+          backgroundColor: active == true ? const Color(0xFF636366) : null,
         ),
         child: icon != null
             ? Icon(icon, size: 14, color: Colors.white)

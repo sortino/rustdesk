@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:auto_size_text_field/auto_size_text_field.dart';
+import 'dart:ui' show FontFeature;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_hbb/common/widgets/sys.dart';
 import 'package:flutter_hbb/common/formatter/id_formatter.dart';
 import 'package:flutter_hbb/common/widgets/connection_page_title.dart';
 import 'package:flutter_hbb/models/state_model.dart';
@@ -23,7 +26,7 @@ class ConnectionPage extends StatefulWidget implements PageShape {
   ConnectionPage({Key? key, required this.appBarActions}) : super(key: key);
 
   @override
-  final icon = const Icon(Icons.connected_tv);
+  final icon = const Icon(Icons.devices_rounded);
 
   @override
   final title = translate("Connection");
@@ -138,24 +141,29 @@ class _ConnectionPageState extends State<ConnectionPage> {
             child: Container(
                 alignment: AlignmentDirectional.center,
                 width: double.infinity,
-                color: Colors.pinkAccent,
+                margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 padding: const EdgeInsets.symmetric(vertical: 12),
+                decoration: BoxDecoration(
+                    color: Sys.raised,
+                    borderRadius: BorderRadius.circular(12)),
                 child: Text(translate('Download new version'),
-                    style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.bold))));
+                    style: TextStyle(
+                        color: Sys.label,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600))));
   }
 
   /// UI for the remote ID TextField.
   /// Search for a peer and connect to it if the id exists.
   Widget _buildRemoteIDTextField() {
     final w = SizedBox(
-      height: 84,
+      height: 92,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
         child: Ink(
           decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.all(Radius.circular(13)),
+            color: Sys.raised,
+            borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
           child: Row(
             children: <Widget>[
@@ -231,25 +239,34 @@ class _ConnectionPageState extends State<ConnectionPage> {
                           _idController.id = text;
                         },
                         style: TextStyle(
-                          fontFamily: 'WorkSans',
-                          fontWeight: FontWeight.bold,
-                          fontSize: 30,
-                          color: MyTheme.idColor,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 26,
+                          letterSpacing: 0.3,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                          color: Sys.label,
                         ),
                         decoration: InputDecoration(
                           labelText: translate('Remote ID'),
+                          filled: false,
+                          contentPadding: EdgeInsets.zero,
                           // hintText: 'Enter your remote ID',
                           border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
                           helperStyle: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                             color: MyTheme.darkGray,
                           ),
                           labelStyle: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16,
-                            letterSpacing: 0.2,
-                            color: MyTheme.darkGray,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 15,
+                            color: Sys.label2,
+                          ),
+                          floatingLabelStyle: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 15,
+                            color: Sys.label2,
                           ),
                         ),
                         inputFormatters: [IDTextInputFormatter()],
@@ -281,16 +298,17 @@ class _ConnectionPageState extends State<ConnectionPage> {
                           alignment: Alignment.topLeft,
                           child: Container(
                               decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.3),
-                                    blurRadius: 5,
-                                    spreadRadius: 1,
+                                    color: Colors.black.withOpacity(0.18),
+                                    blurRadius: 20,
+                                    offset: const Offset(0, 8),
                                   ),
                                 ],
                               ),
                               child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(5),
+                                  borderRadius: BorderRadius.circular(12),
                                   child: Material(
                                       elevation: 4,
                                       child: ConstrainedBox(
@@ -332,15 +350,19 @@ class _ConnectionPageState extends State<ConnectionPage> {
                             _idController.clear();
                           });
                         },
-                        icon: Icon(Icons.clear, color: MyTheme.darkGray)),
+                        icon: Icon(Icons.cancel_rounded,
+                            size: 20, color: Sys.label3)),
                   )),
-              SizedBox(
-                width: 60,
-                height: 60,
-                child: IconButton(
-                  icon: Icon(Icons.arrow_forward,
-                      color: MyTheme.darkGray, size: 45),
-                  onPressed: onConnect,
+              GestureDetector(
+                onTap: onConnect,
+                child: Container(
+                  width: 48,
+                  height: 48,
+                  margin: const EdgeInsets.only(right: 14),
+                  decoration: BoxDecoration(
+                      color: Sys.accent, shape: BoxShape.circle),
+                  child: Icon(Icons.arrow_forward_rounded,
+                      color: Sys.onAccent, size: 24),
                 ),
               ),
             ],

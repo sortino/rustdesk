@@ -213,7 +213,7 @@ class _ViewCameraPageState extends State<ViewCameraPage>
                         : Icons.expand_less,
                     color: Colors.white,
                   ),
-                  backgroundColor: MyTheme.accent,
+                  backgroundColor: const Color(0xFF3A3A3C),
                   onPressed: () {
                     setState(() {
                       if (keyboardIsVisible) {
@@ -295,9 +295,10 @@ class _ViewCameraPageState extends State<ViewCameraPage>
   }
 
   Widget getBottomAppBar() {
+    // The session bar floats over the remote screen: graphite, white symbols.
     return BottomAppBar(
-      elevation: 10,
-      color: MyTheme.accent,
+      elevation: 0,
+      color: const Color(0xF21C1C1E),
       child: Row(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -306,7 +307,7 @@ class _ViewCameraPageState extends State<ViewCameraPage>
               children: <Widget>[
                     IconButton(
                       color: Colors.white,
-                      icon: Icon(Icons.clear),
+                      icon: Icon(Icons.close_rounded),
                       onPressed: () {
                         clientClose(sessionId, gFFI);
                       },

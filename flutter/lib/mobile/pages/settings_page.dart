@@ -29,7 +29,7 @@ class SettingsPage extends StatefulWidget implements PageShape {
   final title = translate("Settings");
 
   @override
-  final icon = Icon(Icons.settings);
+  final icon = Icon(Icons.settings_rounded);
 
   @override
   final appBarActions = bind.isDisableSettings() ? [] : [ScanButton()];

@@ -184,7 +184,7 @@ class _PeerTabPageState extends State<PeerTabPage>
                               duration: const Duration(milliseconds: 220),
                               curve: Curves.easeOutCubic,
                               padding: EdgeInsets.symmetric(
-                                  horizontal: selected ? 10 : 8),
+                                  horizontal: selected ? 11 : 7),
                               decoration: BoxDecoration(
                                 color: selected
                                     ? (dark
@@ -210,8 +210,8 @@ class _PeerTabPageState extends State<PeerTabPage>
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(model.tabIcon(t),
-                                        size: 15,
+                                    Icon(model.tabIcon(t, selected: selected),
+                                        size: 16,
                                         color: selected
                                             ? Sys.label
                                             : Sys.label2),

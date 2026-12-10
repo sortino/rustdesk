@@ -30,12 +30,20 @@ class PeerTabModel with ChangeNotifier {
     'Address book',
     'Accessible devices',
   ];
+  // One family: outlined at rest, filled when chosen.
   static const List<IconData> icons = [
     Icons.schedule_rounded,
-    Icons.star_rounded,
+    Icons.star_outline_rounded,
     Icons.explore_outlined,
-    IconFont.addressBook,
-    IconFont.deviceGroupFill,
+    Icons.contacts_outlined,
+    Icons.devices_other_outlined,
+  ];
+  static const List<IconData> selectedIcons = [
+    Icons.watch_later_rounded,
+    Icons.star_rounded,
+    Icons.explore_rounded,
+    Icons.contacts_rounded,
+    Icons.devices_other_rounded,
   ];
   List<bool> isEnabled = List.from([
     true,
@@ -131,9 +139,9 @@ class PeerTabModel with ChangeNotifier {
     return index.toString();
   }
 
-  IconData tabIcon(int index) {
+  IconData tabIcon(int index, {bool selected = false}) {
     if (index >= 0 && index < icons.length) {
-      return icons[index];
+      return selected ? selectedIcons[index] : icons[index];
     }
     return Icons.help;
   }
