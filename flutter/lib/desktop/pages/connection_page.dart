@@ -378,7 +378,10 @@ class _ConnectionPageState extends State<ConnectionPage>
         child: Column(
           children: [
             getConnectionPageTitle(context, false).marginOnly(bottom: 14),
-            Row(
+            // The buttons take the field's height, so the row lines up.
+            IntrinsicHeight(
+                child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
                     child: RawAutocomplete<Peer>(
@@ -481,7 +484,7 @@ class _ConnectionPageState extends State<ConnectionPage>
                                       width: 1.5)),
                               isDense: true,
                               contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 4, vertical: 11)),
+                                  horizontal: 4, vertical: 13)),
                           controller: fieldTextEditingController,
                           selectAllOnFocus: isDesktop ? false : null,
                           inputFormatters: [IDTextInputFormatter()],
@@ -564,7 +567,6 @@ class _ConnectionPageState extends State<ConnectionPage>
                 )),
                 const SizedBox(width: 8),
                 SizedBox(
-                  height: 40.0,
                   child: ElevatedButton(
                     onPressed: () {
                       onConnect();
@@ -577,9 +579,9 @@ class _ConnectionPageState extends State<ConnectionPage>
                   ),
                 ),
                 const SizedBox(width: 6),
-                Container(
-                  height: 40.0,
-                  width: 40.0,
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: Container(
                   decoration: BoxDecoration(
                     color: Sys.fill,
                     shape: BoxShape.circle,
@@ -674,9 +676,9 @@ class _ConnectionPageState extends State<ConnectionPage>
                       },
                     ),
                   ),
-                ),
+                )),
               ],
-            ),
+            )),
           ],
         ),
       ),

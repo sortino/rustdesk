@@ -331,7 +331,9 @@ class MyTheme {
   static Color get darkGray => Sys.label2;
   static Color get cmIdColor => Sys.label;
   static const Color dark = Colors.black87;
-  static Color get button => Sys.accent;
+  // Fills behind white text (selected rows, filled buttons): the Mac's
+  // Graphite, which reads in light and dark mode alike.
+  static Color get button => const Color(0xFF636366);
   static Color get hoverBorder => Sys.label3;
 
   // ListTile

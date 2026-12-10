@@ -22,7 +22,7 @@ import 'package:visibility_detector/visibility_detector.dart';
 import '../../utils/multi_window_manager.dart';
 
 const double _kTabBarHeight = kDesktopRemoteTabBarHeight;
-const double _kIconSize = 18;
+const double _kIconSize = 15;
 const double _kDividerIndent = 10;
 const double _kActionIconSize = 12;
 
@@ -1106,6 +1106,8 @@ class _TabState extends State<_Tab> with RestorationMixin {
                   : widget.label.value,
               textAlign: TextAlign.center,
               style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
                   color: isSelected
                       ? MyTheme.tabbar(context).selectedTextColor
                       : MyTheme.tabbar(context).unSelectedTextColor),
@@ -1167,27 +1169,24 @@ class _TabState extends State<_Tab> with RestorationMixin {
         },
         onTap: () => widget.onTap(),
         child: Container(
-            decoration: isSelected && widget.selectedBorderColor != null
-                ? BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color: widget.selectedBorderColor!,
-                        width: 1,
-                      ),
-                    ),
-                  )
-                : null,
             child: Container(
-              color: isSelected
-                  ? widget.selectedTabBackgroundColor
-                  : widget.unSelectedTabBackgroundColor,
+              margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 5),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? widget.selectedTabBackgroundColor
+                    : (hover.value
+                        ? MyTheme.tabbar(context).hoverColor
+                        : widget.unSelectedTabBackgroundColor),
+                borderRadius: BorderRadius.circular(8),
+              ),
               child: Row(
                 children: [
                   SizedBox(
                       // _kTabBarHeight also displays normally
-                      height: _showTabBarBottomDivider(widget.tabType)
-                          ? _kTabBarHeight - 1
-                          : _kTabBarHeight,
+                      height: (_showTabBarBottomDivider(widget.tabType)
+                              ? _kTabBarHeight - 1
+                              : _kTabBarHeight) -
+                          10,
                       child: Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
@@ -1199,7 +1198,7 @@ class _TabState extends State<_Tab> with RestorationMixin {
                                 )))
                           ])).paddingOnly(left: 10, right: 5),
                   Offstage(
-                    offstage: !showDivider,
+                    offstage: true,
                     child: VerticalDivider(
                       width: 1,
                       indent: _kDividerIndent,

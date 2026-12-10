@@ -27,8 +27,8 @@ class DesktopTabPage extends StatefulWidget {
       tabController.add(TabInfo(
           key: kTabLabelSettingPage,
           label: kTabLabelSettingPage,
-          selectedIcon: Icons.build_sharp,
-          unselectedIcon: Icons.build_outlined,
+          selectedIcon: Icons.settings_rounded,
+          unselectedIcon: Icons.settings_outlined,
           page: DesktopSettingPage(
             key: const ValueKey(kTabLabelSettingPage),
             initialTabkey: initialPage,
@@ -48,7 +48,7 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
     tabController.add(TabInfo(
         key: kTabLabelHomePage,
         label: kTabLabelHomePage,
-        selectedIcon: Icons.home_sharp,
+        selectedIcon: Icons.home_rounded,
         unselectedIcon: Icons.home_outlined,
         closable: false,
         page: DesktopHomePage(
@@ -73,6 +73,10 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
     // HardwareKeyboard.instance.addHandler(_handleKeyEvent);
     // For design review: RUSTDESK_PREVIEW=settings[:page] opens Settings at launch.
     final preview = Platform.environment['RUSTDESK_PREVIEW'] ?? '';
+    if (preview.contains('light')) {
+      WidgetsBinding.instance.addPostFrameCallback(
+          (_) => Get.changeThemeMode(ThemeMode.light));
+    }
     if (preview.startsWith('settings')) {
       final name = preview.contains(':') ? preview.split(':')[1] : 'general';
       final page = SettingsTabKey.values.firstWhere((k) => k.name == name,

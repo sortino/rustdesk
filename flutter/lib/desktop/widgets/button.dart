@@ -53,7 +53,7 @@ class _ButtonState extends State<Button> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: pressed.value
-                      ? MyTheme.accent
+                      ? MyTheme.button.withOpacity(0.8)
                       : (widget.isOutline
                           ? Colors.transparent
                           : MyTheme.button),
@@ -132,7 +132,7 @@ class _FixedWidthButtonState extends State<FixedWidthButton> {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: pressed.value
-                  ? MyTheme.accent
+                  ? MyTheme.button.withOpacity(0.8)
                   : (widget.isOutline ? Colors.transparent : MyTheme.button),
               border: Border.all(
                 color: pressed.value

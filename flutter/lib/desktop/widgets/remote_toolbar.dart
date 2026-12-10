@@ -325,13 +325,15 @@ class ToolbarState {
 }
 
 class _ToolbarTheme {
-  static Color get blueColor => MyTheme.button;
-  static Color get hoverBlueColor => MyTheme.accent;
-  static Color inactiveColor = Colors.grey[800]!;
-  static Color hoverInactiveColor = Colors.grey[850]!;
+  // The toolbar floats over the remote screen like a HUD: graphite
+  // buttons with white symbols, the same in light and dark mode.
+  static Color get blueColor => const Color(0xFF3A3A3C);
+  static Color get hoverBlueColor => const Color(0xFF4A4A4E);
+  static Color inactiveColor = const Color(0xFF2C2C2E);
+  static Color hoverInactiveColor = const Color(0xFF3A3A3C);
 
-  static const Color redColor = Colors.redAccent;
-  static const Color hoverRedColor = Colors.red;
+  static const Color redColor = Color(0xFFFF453A);
+  static const Color hoverRedColor = Color(0xFFFF5F55);
   // kMinInteractiveDimension
   static const double height = 20.0;
   static const double dividerHeight = 12.0;
@@ -339,7 +341,7 @@ class _ToolbarTheme {
   static const double buttonSize = 32;
   static const double buttonHMargin = 2;
   static const double buttonVMargin = 6;
-  static const double iconRadius = 8;
+  static const double iconRadius = 16;
   static const double elevation = 3;
 
   static double dividerSpaceToAction = isWindows ? 8 : 14;
@@ -375,10 +377,11 @@ class _ToolbarTheme {
   static Widget borderWrapper(
       BuildContext context, Widget child, BorderRadius borderRadius) {
     return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(
         border: Border.all(
-          color: borderColor(context),
-          width: 1,
+          color: Colors.white.withOpacity(0.10),
+          width: 0.5,
         ),
         borderRadius: borderRadius,
       ),
@@ -857,7 +860,7 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
     }
     if (!isWeb) toolbarItems.add(_RecordMenu());
     toolbarItems.add(_CloseMenu(id: widget.id, ffi: widget.ffi));
-    final toolbarBorderRadius = BorderRadius.all(Radius.circular(4.0));
+    final toolbarBorderRadius = BorderRadius.all(Radius.circular(22.0));
     // innerAxis: how the toolbar icons themselves flow.
     // outerAxis: how the toolbar block and the handle stack against each other
     // (perpendicular to the dock edge, so the handle hangs off the interior face).
@@ -867,14 +870,10 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
         ? SizedBox(width: _ToolbarTheme.buttonHMargin * 2)
         : SizedBox(height: _ToolbarTheme.buttonHMargin * 2);
     final toolbarMaterial = Material(
-      elevation: _ToolbarTheme.elevation,
-      shadowColor: MyTheme.color(context).shadow,
+      elevation: 10,
+      shadowColor: Colors.black.withOpacity(0.5),
       borderRadius: toolbarBorderRadius,
-      color: Theme.of(context)
-          .menuBarTheme
-          .style
-          ?.backgroundColor
-          ?.resolve(MaterialState.values.toSet()),
+      color: const Color(0xF21C1C1E),
       child: SingleChildScrollView(
         scrollDirection: innerAxis,
         child: Theme(
