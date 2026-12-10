@@ -21,7 +21,7 @@ fail() { say "STOPPED: $*"; git merge --abort 2>/dev/null; git checkout -q main;
 
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { say "STOPPED: main has uncommitted changes"; exit 1; }
 git checkout -q main
-git fetch -q upstream --tags --force || fail "could not fetch upstream"
+git fetch -q --no-recurse-submodules upstream --tags --force || fail "could not fetch upstream"
 
 latest=$(git tag -l | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
 current=$(git tag -l | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | while read t; do git merge-base --is-ancestor $t main && echo $t; done | tail -1)
