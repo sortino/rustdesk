@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hbb/common/widgets/sys.dart';
 import 'package:flutter_hbb/common/widgets/address_book.dart';
 import 'package:flutter_hbb/common/widgets/dialog.dart';
 import 'package:flutter_hbb/common/widgets/my_group.dart';
@@ -129,61 +130,112 @@ class _PeerTabPageState extends State<PeerTabPage>
                   ],
                 )),
               ),
-            ).paddingOnly(right: stateGlobal.isPortrait.isTrue ? 0 : 12)),
+            ).paddingOnly(
+                left: stateGlobal.isPortrait.isTrue || isMobile ? 0 : 12,
+                right: stateGlobal.isPortrait.isTrue ? 0 : 12)),
         _createPeersView(),
       ],
     );
   }
 
+  // A segmented control: the chosen segment is a raised capsule that shows
+  // its name, the others are icons with a tooltip.
   Widget _createSwitchBar(BuildContext context) {
     final model = Provider.of<PeerTabModel>(context);
     var counter = -1;
-    return ReorderableListView(
-        buildDefaultDragHandles: false,
-        onReorder: model.reorder,
-        scrollDirection: Axis.horizontal,
-        physics: NeverScrollableScrollPhysics(),
-        children: model.visibleEnabledOrderedIndexs.map((t) {
-          final selected = model.currentTab == t;
-          final color = selected
-              ? MyTheme.tabbar(context).selectedTextColor
-              : MyTheme.tabbar(context).unSelectedTextColor
-            ?..withOpacity(0.5);
-          final hover = false.obs;
-          final deco = BoxDecoration(
-              color: Theme.of(context).colorScheme.background,
-              borderRadius: BorderRadius.circular(6));
-          final decoBorder = BoxDecoration(
-              border: Border(
-            bottom: BorderSide(width: 2, color: color!),
-          ));
-          counter += 1;
-          return ReorderableDragStartListener(
-              key: ValueKey(t),
-              index: counter,
-              child: Obx(() => Tooltip(
-                    preferBelow: false,
-                    message: model.tabTooltip(t),
-                    onTriggered: isMobile ? mobileShowTabVisibilityMenu : null,
-                    child: InkWell(
-                      child: Container(
-                        decoration: (hover.value
-                            ? (selected ? decoBorder : deco)
-                            : (selected ? decoBorder : null)),
-                        child: Icon(model.tabIcon(t), color: color)
-                            .paddingSymmetric(horizontal: 4),
-                      ).paddingSymmetric(horizontal: 4),
-                      onTap: isOptionFixed(kOptionPeerTabIndex)
-                          ? null
-                          : () async {
-                              await handleTabSelection(t);
-                              await bind.setLocalFlutterOption(
-                                  k: kOptionPeerTabIndex, v: t.toString());
-                            },
-                      onHover: (value) => hover.value = value,
-                    ),
-                  )));
-        }).toList());
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        height: 30,
+        padding: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+            color: Sys.fill, borderRadius: BorderRadius.circular(15)),
+        child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: model.visibleEnabledOrderedIndexs.map((t) {
+              final selected = model.currentTab == t;
+              final hover = false.obs;
+              counter += 1;
+              return KeyedSubtree(
+                  key: ValueKey(t),
+                  child: Obx(() {
+                    final hovered = hover.value;
+                    return Tooltip(
+                        preferBelow: true,
+                        message: model.tabTooltip(t),
+                        onTriggered:
+                            isMobile ? mobileShowTabVisibilityMenu : null,
+                        child: MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          onEnter: (_) => hover.value = true,
+                          onExit: (_) => hover.value = false,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: isOptionFixed(kOptionPeerTabIndex)
+                                ? null
+                                : () async {
+                                    await handleTabSelection(t);
+                                    await bind.setLocalFlutterOption(
+                                        k: kOptionPeerTabIndex,
+                                        v: t.toString());
+                                  },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              curve: Curves.easeOutCubic,
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: selected ? 10 : 8),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? (dark
+                                        ? const Color(0xFF5A5A5E)
+                                        : Colors.white)
+                                    : (hovered
+                                        ? Sys.fill
+                                        : Colors.transparent),
+                                borderRadius: BorderRadius.circular(13),
+                                boxShadow: selected && !dark
+                                    ? [
+                                        BoxShadow(
+                                            color: Colors.black
+                                                .withOpacity(0.10),
+                                            blurRadius: 3,
+                                            offset: const Offset(0, 1)),
+                                      ]
+                                    : null,
+                              ),
+                              child: AnimatedSize(
+                                duration: const Duration(milliseconds: 220),
+                                curve: Curves.easeOutCubic,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(model.tabIcon(t),
+                                        size: 15,
+                                        color: selected
+                                            ? Sys.label
+                                            : Sys.label2),
+                                    if (selected)
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(left: 6),
+                                        child: Text(model.tabTooltip(t),
+                                            style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                                color: Sys.label)),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                  }));
+            }).toList()),
+      ),
+    );
   }
 
   Widget _createPeersView() {
@@ -1036,8 +1088,8 @@ Widget _hoverAction(
     EdgeInsetsGeometry padding = const EdgeInsets.all(4.0)}) {
   final hover = false.obs;
   final deco = BoxDecoration(
-    color: Theme.of(context).colorScheme.background,
-    borderRadius: BorderRadius.circular(6),
+    color: Sys.fill,
+    borderRadius: BorderRadius.circular(14),
   );
   return Tooltip(
     message: toolTip,

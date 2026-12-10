@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hbb/common/widgets/sys.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/widgets/audio_input.dart';
@@ -28,8 +29,8 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../../common/widgets/dialog.dart';
 import '../../common/widgets/login.dart';
 
-const double _kTabWidth = 200;
-const double _kTabHeight = 42;
+const double _kTabWidth = 210;
+const double _kTabHeight = 30;
 const double _kCardFixedWidth = 540;
 const double _kCardLeftMargin = 15;
 const double _kContentHMargin = 15;
@@ -37,8 +38,8 @@ const double _kContentHSubMargin = _kContentHMargin + 33;
 const double _kCheckBoxLeftMargin = 10;
 const double _kRadioLeftMargin = 10;
 const double _kListViewBottomMargin = 15;
-const double _kTitleFontSize = 20;
-const double _kContentFontSize = 15;
+const double _kTitleFontSize = 13;
+const double _kContentFontSize = 13;
 Color get _accentColor => MyTheme.accent;
 const String _kSettingPageControllerTag = 'settingPageController';
 const String _kSettingPageTabKeyTag = 'settingPageTabKey';
@@ -277,7 +278,7 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
   Widget build(BuildContext context) {
     super.build(context);
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: Sys.sidebar,
       body: _buildBlock(
         children: <Widget>[
           SizedBox(
@@ -292,7 +293,7 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
           const VerticalDivider(width: 1),
           Expanded(
             child: Container(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: Sys.dark ? Sys.windowDark : Sys.windowLight,
               child: PageView(
                 controller: controller,
                 physics: NeverScrollableScrollPhysics(),
@@ -310,9 +311,9 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
       translate('Settings'),
       textAlign: TextAlign.left,
       style: TextStyle(
-        color: _accentColor,
-        fontSize: _kTitleFontSize,
-        fontWeight: FontWeight.w400,
+        color: Sys.label,
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
       ),
     );
     return Row(
@@ -336,9 +337,9 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
           ).marginOnly(left: 20),
         if (!isWeb)
           SizedBox(
-            height: 62,
-            child: settingsText,
-          ).marginOnly(left: 20, top: 10),
+            height: 44,
+            child: Align(alignment: Alignment.centerLeft, child: settingsText),
+          ).marginOnly(left: 20, top: 8),
         const Spacer(),
       ],
     );
@@ -352,13 +353,17 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
     );
   }
 
+  // Sidebar rows, as on the Mac: a rounded highlight on the chosen row.
   Widget _listItem({required _TabInfo tab}) {
+    final hover = false.obs;
     return Obx(() {
       bool selected = tab.key == selectedTab.value;
-      return SizedBox(
-        width: _kTabWidth,
-        height: _kTabHeight,
-        child: InkWell(
+      final hovered = hover.value;
+      return MouseRegion(
+        onEnter: (_) => hover.value = true,
+        onExit: (_) => hover.value = false,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: () {
             if (selectedTab.value != tab.key) {
               int index = DesktopSettingPage.tabKeys.indexOf(tab.key);
@@ -369,25 +374,37 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
             }
             selectedTab.value = tab.key;
           },
-          child: Row(children: [
-            Container(
-              width: 4,
-              height: _kTabHeight * 0.7,
-              color: selected ? _accentColor : null,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            height: _kTabHeight,
+            margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 1),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: selected
+                  ? Sys.fill2
+                  : (hovered ? Sys.fill : Colors.transparent),
+              borderRadius: BorderRadius.circular(7),
             ),
-            Icon(
-              selected ? tab.selected : tab.unselected,
-              color: selected ? _accentColor : null,
-              size: 20,
-            ).marginOnly(left: 13, right: 10),
-            Text(
-              translate(tab.label),
-              style: TextStyle(
-                  color: selected ? _accentColor : null,
-                  fontWeight: FontWeight.w400,
-                  fontSize: _kContentFontSize),
-            ),
-          ]),
+            child: Row(children: [
+              Icon(
+                selected ? tab.selected : tab.unselected,
+                color: selected ? Sys.label : Sys.label2,
+                size: 16,
+              ).marginOnly(right: 9),
+              Expanded(
+                child: Text(
+                  translate(tab.label),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      color: Sys.label,
+                      fontWeight:
+                          selected ? FontWeight.w500 : FontWeight.w400,
+                      fontSize: _kContentFontSize),
+                ),
+              ),
+            ]),
+          ),
         ),
       );
     });
@@ -2721,32 +2738,46 @@ Widget _Card(
     {required String title,
     required List<Widget> children,
     List<Widget>? title_suffix}) {
+  // A grouped form section: the title sits above a plain plate.
   return Row(
     children: [
       Flexible(
         child: SizedBox(
           width: _kCardFixedWidth,
-          child: Card(
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                        child: Text(
-                      translate(title),
-                      textAlign: TextAlign.start,
-                      style: const TextStyle(
-                        fontSize: _kTitleFontSize,
-                      ),
-                    )),
-                    ...?title_suffix
-                  ],
-                ).marginOnly(left: _kContentHMargin, top: 10, bottom: 10),
-                ...children
-                    .map((e) => e.marginOnly(top: 4, right: _kContentHMargin)),
-              ],
-            ).marginOnly(bottom: 10),
-          ).marginOnly(left: _kCardLeftMargin, top: 15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                      child: Text(
+                    translate(title),
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: Sys.label,
+                    ),
+                  )),
+                  ...?title_suffix
+                ],
+              ).marginOnly(left: 4, bottom: 8),
+              Container(
+                padding: const EdgeInsets.only(top: 6, bottom: 10),
+                decoration: BoxDecoration(
+                  color: Sys.raised,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Sys.separator, width: 0.5),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: children
+                      .map((e) => e.marginOnly(top: 4, right: _kContentHMargin))
+                      .toList(),
+                ),
+              ),
+            ],
+          ).marginOnly(left: _kCardLeftMargin + 9, top: 22, right: 8),
         ),
       ),
     ],
@@ -3046,11 +3077,11 @@ class _WaylandCardState extends State<WaylandCard> {
 // ignore: non_constant_identifier_names
 Widget _Button(String label, Function() onPressed,
     {bool enabled = true, String? tip, ButtonStyle? style}) {
-  var button = ElevatedButton(
+  var button = OutlinedButton(
     onPressed: enabled ? onPressed : null,
     child: Text(
       translate(label),
-    ).marginSymmetric(horizontal: 15),
+    ),
     style: style,
   );
   StatefulWidget child;
@@ -3068,11 +3099,11 @@ Widget _Button(String label, Function() onPressed,
 Widget _SubButton(String label, Function() onPressed, [bool enabled = true]) {
   return Row(
     children: [
-      ElevatedButton(
+      OutlinedButton(
         onPressed: enabled ? onPressed : null,
         child: Text(
           translate(label),
-        ).marginSymmetric(horizontal: 15),
+        ),
       ),
     ],
   ).marginOnly(left: _kContentHSubMargin);

@@ -4,6 +4,7 @@ import 'dart:collection';
 import 'package:dynamic_layouts/dynamic_layouts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hbb/common/widgets/sys.dart';
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/models/ab_model.dart';
 import 'package:flutter_hbb/models/peer_tab_model.dart';
@@ -187,25 +188,51 @@ class _PeersViewState extends State<_PeersView>
       child: Consumer<Peers>(builder: (context, peers, child) {
         if (peers.peers.isEmpty) {
           gFFI.peerTabModel.setCurrentTabCachedPeers([]);
+          final msg = translate(
+              _emptyMessages[widget.peers.loadEvent] ?? 'Empty');
+          final parts = msg.split('\n');
+          final icon = {
+                LoadEvent.recent: Icons.schedule_rounded,
+                LoadEvent.favorite: Icons.star_outline_rounded,
+                LoadEvent.lan: Icons.wifi_rounded,
+                LoadEvent.addressBook: Icons.contacts_outlined,
+              }[widget.peers.loadEvent] ??
+              Icons.devices_outlined;
           return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.sentiment_very_dissatisfied_rounded,
-                  color: Theme.of(context).tabBarTheme.labelColor,
-                  size: 40,
-                ).paddingOnly(bottom: 10),
-                Text(
-                  translate(
-                    _emptyMessages[widget.peers.loadEvent] ?? 'Empty',
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 52,
+                    height: 52,
+                    decoration:
+                        BoxDecoration(color: Sys.fill, shape: BoxShape.circle),
+                    child: Icon(icon, size: 24, color: Sys.label2),
+                  ).paddingOnly(bottom: 14),
+                  Text(
+                    parts.first,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: isMobile ? 17 : 13,
+                        fontWeight: FontWeight.w600,
+                        color: Sys.label),
                   ),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Theme.of(context).tabBarTheme.labelColor,
-                  ),
-                ),
-              ],
+                  if (parts.length > 1)
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 260),
+                      child: Text(
+                        parts.sublist(1).join(' '),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: isMobile ? 15 : 12,
+                            height: 1.35,
+                            color: Sys.label2),
+                      ),
+                    ).paddingOnly(top: 4),
+                ],
+              ),
             ),
           );
         } else {

@@ -294,6 +294,14 @@ class Sys {
   static Color get window => dark ? windowDark : windowLight;
   static Color get content => dark ? contentDark : contentLight;
   static Color get raised => dark ? raisedDark : raisedLight;
+
+  /// The Mac sidebar's plain material, under the window's content.
+  static const Color sidebarLight = Color(0xFFF0F0F2);
+  static const Color sidebarDark = Color(0xFF262628);
+  static Color get sidebar => dark ? sidebarDark : sidebarLight;
+
+  /// Plates that sit on the sidebar.
+  static Color get sidebarPlate => dark ? const Color(0xFF323234) : Colors.white;
   static Color get green => dark ? greenDark : greenLight;
   static Color get orange => dark ? orangeDark : orangeLight;
   static Color get red => dark ? redDark : redLight;
@@ -598,7 +606,7 @@ class MyTheme {
     final label2 = dark ? Sys.label2Dark : Sys.label2Light;
     final content = isMobile
         ? (dark ? Sys.groupedDark : Sys.groupedLight)
-        : (dark ? Sys.windowDark : Sys.windowLight);
+        : (dark ? Sys.windowDark : Sys.contentLight);
     final raised = dark ? Sys.raisedDark : Sys.raisedLight;
     final menu = dark ? const Color(0xFF2C2C2E) : Colors.white;
     final ink = dark ? Colors.white : Colors.black;
@@ -739,7 +747,7 @@ class MyTheme {
               secondary: Colors.white,
               onSecondary: Colors.black,
               surface: Sys.raisedDark,
-              background: content,
+              background: isMobile ? content : Sys.sidebarDark,
               error: Sys.redDark,
             )
           : ColorScheme.light(
@@ -748,7 +756,7 @@ class MyTheme {
               secondary: Colors.black,
               onSecondary: Colors.white,
               surface: Colors.white,
-              background: content,
+              background: isMobile ? content : Sys.sidebarLight,
               error: Sys.redLight,
             ),
       textSelectionTheme: TextSelectionThemeData(

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/consts.dart';
@@ -69,6 +71,16 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
   void initState() {
     super.initState();
     // HardwareKeyboard.instance.addHandler(_handleKeyEvent);
+    // For design review: RUSTDESK_PREVIEW=settings[:page] opens Settings at launch.
+    final preview = Platform.environment['RUSTDESK_PREVIEW'] ?? '';
+    if (preview.startsWith('settings')) {
+      final name = preview.contains(':') ? preview.split(':')[1] : 'general';
+      final page = SettingsTabKey.values.firstWhere((k) => k.name == name,
+          orElse: () => SettingsTabKey.general);
+      WidgetsBinding.instance.addPostFrameCallback(
+          (_) => Future.delayed(const Duration(milliseconds: 600),
+              () => DesktopTabPage.onAddSetting(initialPage: page)));
+    }
   }
 
   /*
